@@ -44,14 +44,14 @@ while True:
 
         if len(str(getUsername())) != 0:
             try:
-                user_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}"
+                user_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}"
                 if not os.path.isdir(user_dir):
                     driver.execute_script("""
                             const loginTxt = document.getElementbyId("loginTxt");
                             loginTxt.textContent = "Account doesn't exist"; """)
                 else:
                     try:
-                        user_file = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info"
+                        user_file = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info"
                         with open(user_file, "r") as file:
                             details = file.readline().split("|")
                         file.close()

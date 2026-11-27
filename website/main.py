@@ -158,20 +158,20 @@ while True:
 
                 if len(str(getUsername())) != 0:
                     try:
-                        user_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}"
+                        user_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}"
                         if not os.path.isdir(user_dir):
                             os.mkdir(user_dir)
 
-                            user_vids_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids"
+                            user_vids_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids"
                             if not os.path.isdir(user_vids_dir):
                                 os.mkdir(user_vids_dir)
 
-                            user_analysed_vids_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
+                            user_analysed_vids_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
                             if not os.path.isdir(user_analysed_vids_dir):
                                 os.mkdir(user_analysed_vids_dir)
 
                             try: 
-                                open(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}Data", "x").close()
+                                open(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}Data", "x").close()
 
                             except FileExistsError:
                                 driver.execute_script("""
@@ -179,7 +179,7 @@ while True:
                                                     signup.textContent = "File already exists";""")
 
                             try:
-                                with open(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info", "w") as file:
+                                with open(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info", "w") as file:
                                     file.write(f"{str(getEmail())}|{str(getUsername())}|{getPassword()}")
                                     file.close()
                                 driver.execute_script("""
@@ -285,14 +285,14 @@ while True:
 
                 if len(str(getUsername())) != 0:
                     try:
-                        user_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}"
+                        user_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}"
                         if not os.path.isdir(user_dir):
                             driver.execute_script("""
                                     const loginTxt = document.getElementById("loginTxt");
                                     loginTxt.textContent = "Account doesn't exist"; """)
                         else:
                             try:
-                                user_file = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info"
+                                user_file = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info"
                                 with open(user_file, "r") as file:
                                     details = file.readline().split("|")
                                 file.close()
@@ -449,7 +449,7 @@ while True:
                 print("submitted")
                 try:
 
-                    path = f"/Users/raymondwu/codingprograms/trainer/website/database/{getUsername()}/{getUsername()}Data"
+                    path = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{getUsername()}/{getUsername()}Data"
                     with open(path, "a") as file:
                         if getConsumed() == "" or getBurned() == "" or getName(1) == "" or getWeight(1) == "" or getReps(1) == "":
                             driver.execute_script("""
@@ -473,7 +473,7 @@ while True:
                 driver.execute_script("localStorage.setItem('displayClicked', 'false');")
                 driver.execute_script("""document.getElementById("goBackBtn2").classList.remove("hidden");""")
                 try:
-                    path = f"/Users/raymondwu/codingprograms/trainer/website/database/{getUsername()}/{getUsername()}Data"
+                    path = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{getUsername()}/{getUsername()}Data"
                     with open(path, "r") as file2:
                         data_json = "undefined"
                         data = {}
@@ -664,7 +664,7 @@ while True:
         
         def video_to_frames(video_path):
             filename = os.path.splitext(os.path.basename(video_path))[0]
-            output_folder = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids/{filename}-frames"
+            output_folder = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids/{filename}-frames"
             target_fps = 15
             cap = cv2.VideoCapture(video_path)
 
@@ -759,11 +759,11 @@ while True:
 
                     filename = os.path.splitext(video_name)[0]
                     filetype = os.path.splitext(video_name)[1]
-                    output_folder = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids"
+                    output_folder = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids"
                     driver.execute_script(f"""localStorage.setItem("file_name", "{filename}");""")
 
-                    src_path = f"/Users/raymondwu/codingprograms/trainer/project-input/{video_name}"
-                    video_path = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids/{filename + "_use" + filetype}"
+                    src_path = f"/Users/raymondwu/codingprograms/projects/trainer/project-input/{video_name}"
+                    video_path = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids/{filename + "_use" + filetype}"
 
                     shutil.copy2(src_path, video_path)
 
@@ -855,7 +855,7 @@ while True:
             return None
         
         def find_yolo_save_count():
-            directory = f"/Users/raymondwu/codingprograms/trainer/website/database/{getUsername()}/{getUsername()}-analysed_vids"
+            directory = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{getUsername()}/{getUsername()}-analysed_vids"
             if not os.path.exists(directory):
                 return 0  # Return 0 if the directory doesn't exist yet
             num_items = len(os.listdir(directory))  # Counts both files and folders
@@ -932,7 +932,7 @@ while True:
                 video_name = video_name[0]
                 video_name += "_use"
 
-                video_path = find_file_by_name(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids", video_name)
+                video_path = find_file_by_name(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids", video_name)
 
                 if video_path == None:
                     print("video not found")
@@ -941,7 +941,7 @@ while True:
                     if analyse_count_pullup == 0:
                         feedback = []
                         analyse_count_pullup += 1
-                        save_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
+                        save_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
                         results = model.predict(video_path, show=False, save=True, project=save_dir, device=device)
                         predict_dir = os.path.join(save_dir, "predict")
                         file_list = os.listdir(predict_dir)
@@ -1007,9 +1007,9 @@ while True:
 
                             """)
 
-                        """vid_dir = get_latest_file_by_number(f"/Users/raymondwu/codingprograms/trainer/website/database/{getUsername()}/{getUsername()}-analysed_vids", "analysed_video_")
+                        """vid_dir = get_latest_file_by_number(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{getUsername()}/{getUsername()}-analysed_vids", "analysed_video_")
                         convert_and_overwrite(vid_dir)
-                        vid_dir = vid_dir.split("/Users/raymondwu/codingprograms/trainer/website/database/")[1]
+                        vid_dir = vid_dir.split("/Users/raymondwu/codingprograms/projects/trainer/website/database/")[1]
                         print("gothere") """
                         #driver.execute_script(f"""
                             #feedbackVideo = document.getElementById("feedbackVideo");
@@ -1033,7 +1033,7 @@ while True:
                 video_name = video_name[0]
                 video_name += "_use"
                 print(video_name)
-                video_path = find_file_by_name(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids", video_name)
+                video_path = find_file_by_name(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids", video_name)
 
                 if video_path == None:
                     print("video not found")
@@ -1042,7 +1042,7 @@ while True:
                     if analyse_count_squat == 0:
                         feedback = []
                         analyse_count_squat += 1
-                        save_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
+                        save_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
                         results = model.predict(video_path, show=False, save=True, project=save_dir, device=device)
                         predict_dir = os.path.join(save_dir, "predict")
                         file_list = os.listdir(predict_dir)
@@ -1164,9 +1164,9 @@ while True:
 
                             """)
 
-                        """vid_dir = get_latest_file_by_number(f"/Users/raymondwu/codingprograms/trainer/website/database/{getUsername()}/{getUsername()}-analysed_vids", "analysed_video_")
+                        """vid_dir = get_latest_file_by_number(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{getUsername()}/{getUsername()}-analysed_vids", "analysed_video_")
                         convert_and_overwrite(vid_dir)
-                        vid_dir = vid_dir.split("/Users/raymondwu/codingprograms/trainer/website/database/")[1]
+                        vid_dir = vid_dir.split("/Users/raymondwu/codingprograms/projects/trainer/website/database/")[1]
                         print("gothere") """
                         #driver.execute_script(f"""
                             #feedbackVideo = document.getElementById("feedbackVideo");
@@ -1186,7 +1186,7 @@ while True:
                 video_name = video_name[0]
                 video_name += "_use"
                 print(video_name)
-                video_path = find_file_by_name(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids", video_name)
+                video_path = find_file_by_name(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-vids", video_name)
 
                 if video_path == None:
                     print("video not found")
@@ -1195,7 +1195,7 @@ while True:
                     if analyse_count_deadlift == 0:
                         feedback = []
                         analyse_count_deadlift += 1
-                        save_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
+                        save_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}-analysed_vids"
                         results = model.predict(video_path, show=False, save=True, project=save_dir, device=device)
                         predict_dir = os.path.join(save_dir, "predict")
                         file_list = os.listdir(predict_dir)

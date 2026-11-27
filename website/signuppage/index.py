@@ -50,12 +50,12 @@ while True:
 
         if len(str(getUsername())) != 0:
             try:
-                user_dir = f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}"
+                user_dir = f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}"
                 if not os.path.isdir(user_dir):
                     os.mkdir(user_dir)
 
                     try: 
-                        open(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}Data", "x").close()
+                        open(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}Data", "x").close()
 
                     except FileExistsError:
                         driver.execute_script("""
@@ -63,7 +63,7 @@ while True:
                                             signup.textContent = "File already exists";""")
 
                     try:
-                        with open(f"/Users/raymondwu/codingprograms/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info", "w") as file:
+                        with open(f"/Users/raymondwu/codingprograms/projects/trainer/website/database/{str(getUsername())}/{str(getUsername())}Info", "w") as file:
                             file.write(f"{str(getEmail())}|{str(getUsername())}|{getPassword()}")
                             file.close()
                         driver.execute_script("""
